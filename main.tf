@@ -5,5 +5,15 @@ resource "azurerm_logic_app_integration_account_session" "logic_app_integration_
   integration_account_name = each.value.integration_account_name
   name                     = each.value.name
   resource_group_name      = each.value.resource_group_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
